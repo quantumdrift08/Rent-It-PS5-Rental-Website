@@ -148,12 +148,7 @@ nav {
     width: 18%;
     height: 8%;
 }
-</style>
-</head>
 
-<body>
-</body>
-</html>
 .purchase:hover {
     background: rgba(189, 145, 243, 0.25);
     border: 2px solid #bd91f3;
@@ -238,3 +233,61 @@ nav {
 </nav>
 
 <!-- HOME PAGE -->
+<!-- HOME PAGE -->
+<section id="home" class="page active">
+    <img src="home.webp" alt="Rent It home page">
+
+    <a href="#" class="hotspot purchase"
+       aria-label="Purchase now"
+       title="Purchase Now"
+       onclick="showPage('pricing'); return false;">
+    </a>
+</section>
+
+<!-- PRICING PAGE -->
+<section id="pricing" class="page">
+    <img src="pricing.webp" alt="Rent It pricing page">
+
+    <a href="#" class="hotspot book"
+       aria-label="Book your PS5 now"
+       title="Book Your PS5 Now"
+       onclick="showPage('checkout'); return false;">
+    </a>
+</section>
+
+<!-- CHECKOUT PAGE -->
+<section id="checkout" class="page">
+    <img src="checkout.webp" alt="Rent It checkout page">
+
+    <a href="#" class="hotspot checkout-home"
+       aria-label="Go to home"
+       onclick="showPage('home'); return false;">
+    </a>
+
+    <a href="#" class="hotspot checkout-pricing"
+       aria-label="Go to pricing"
+       onclick="showPage('pricing'); return false;">
+    </a>
+</section>
+
+<script>
+function showPage(pageName) {
+
+    document.querySelectorAll('.page').forEach(function(page) {
+        page.classList.remove('active');
+    });
+
+    document.getElementById(pageName).classList.add('active');
+
+    document.querySelectorAll('.menu button').forEach(function(button) {
+        button.classList.remove('active');
+    });
+
+    document.getElementById(pageName + 'Tab').classList.add('active');
+
+    window.scrollTo(0, 0);
+}
+</script>
+
+</body>
+</html>
